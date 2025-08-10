@@ -82,6 +82,19 @@ const quotes = [
 ];
 
 
+// Detect OS
+function getOS() {
+    let userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+    if (/android/i.test(userAgent)) return "Android";
+    if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) return "iOS";
+    if (/Win/i.test(userAgent)) return "Windows";
+    if (/Mac/i.test(userAgent)) return "macOS";
+    if (/Linux/i.test(userAgent)) return "Linux";
+
+    return "Unknown OS";
+}
+
 const form = document.querySelector("form");
 const authorQuoteElm = document.querySelector(".author_quote");
 const authorNameElm = document.querySelector(".author_name");
@@ -89,9 +102,7 @@ const generateBtn = document.querySelector(".generate_btn");
 const socialMediaElm = document.querySelector(".social_media_icons");
 
 const warnMessage = (msg) => {
-    if (document.querySelector(".warn_msg")) {
-        return;
-    }
+    if (document.querySelector(".warn_msg")) return;
 
     const warnElement = document.createElement("p");
     warnElement.classList.add("warn_msg");
@@ -99,12 +110,7 @@ const warnMessage = (msg) => {
 
     generateBtn.parentElement.insertBefore(warnElement, generateBtn);
 
-    gsap.from(warnElement, {
-        y: -10,
-        opacity: 0,
-        duration: 0.4,
-        delay: 0.2,
-    });
+    gsap.from(warnElement, { y: -10, opacity: 0, duration: 0.4, delay: 0.2 });
 
     setTimeout(() => {
         gsap.to(warnElement, {
@@ -114,49 +120,58 @@ const warnMessage = (msg) => {
             delay: 0.2,
             onComplete: () => warnElement.remove()
         });
-
-    }, 3000)
-
-}
+    }, 3000);
+};
 
 const displayQuote = (authorQuote, authorName) => {
     authorQuoteElm.innerHTML = authorQuote;
     authorNameElm.innerHTML = authorName;
-}
+};
 
 const updateQuote = () => {
     const data = new FormData(form);
     const { category } = Object.fromEntries(data.entries());
 
     if (!category) {
-        displayQuote("Your quote will appear here...", "~ Author")
-        warnMessage("Select a category than generate quote");
+        displayQuote("Your quote will appear here...", "~ Author");
+        warnMessage("Select a category then generate quote");
         return;
     }
-    
-    const selectedCategory = quotes.filter((quote) => quote.category === category)[0].quote;    
+
+    const selectedCategory = quotes.find((q) => q.category === category).quote;
     const index = Math.floor(Math.random() * selectedCategory.length);
     const { authorQuote, authorName } = selectedCategory[index];
-    
+
     displayQuote(authorQuote, authorName);
-}
+};
 
 const visitSocialMedia = (event) => {
     if (event.target.tagName === "IMG") {
-        const quote = `_"${authorQuoteElm.textContent}"_`; 
+        const quote = `_"${authorQuoteElm.textContent}"_`;
         const author = `— *${authorNameElm.textContent}*`;
         const message = `${quote}\n${author}`;
 
         if (quote === `_"Your quote will appear here..."_`) {
-            warnMessage("Select a category to share a quote")
+            warnMessage("Select a category to share a quote");
             return;
         }
 
-        const whatsappURL = `https://web.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+        const os = getOS();
+        let whatsappURL = "";
+
+        if (os === "Android" || os === "iOS") {
+            // Mobile: open WhatsApp app
+            whatsappURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        } else {
+            // Desktop: open WhatsApp Web
+            whatsappURL = `https://web.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+        }
+
         window.open(whatsappURL, "_blank");
     }
-}
+};
 
 form.addEventListener("input", updateQuote);
 generateBtn.addEventListener("click", updateQuote);
 socialMediaElm.addEventListener("click", visitSocialMedia);
+("click", visitSocialMedia);
