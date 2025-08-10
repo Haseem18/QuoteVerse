@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div id="container">
+        <div class="quote_container">
+            <h1>Quote Generator</h1>
+            <form>
+                <div class="category">
+                    <label for="category">Category: </label>
+                    <select id="category" name="category">
+                        <option value="">-- Select a Category --</option>
+                        <option value="Inspiration">Inspiration</option>
+                        <option value="Motivation">Motivation</option>
+                        <option value="Love">Love</option>
+                        <option value="Humor">Humor</option>
+                    </select>
+                </div>
+            </form>
+
+            <p class="author_quote">Your quote will appear here...</p>
+            <p class="author_name">~ Author</p>
+            <button class="generate_btn">Generate Quotes</button>
+
+            <p class="share">Share to:</p>
+            <div class="social_media_icons">
+                <img src="./whatsapp.png" alt="whatsapp">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
